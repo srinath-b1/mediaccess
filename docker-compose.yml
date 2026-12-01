@@ -1,0 +1,40 @@
+services:
+  mediaccess:
+    build: .
+    container_name: mediaccess
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      TRUST_PROXY: "true"
+    ports:
+      - "127.0.0.1:4000:4000"   # only reachable from the server itself; Caddy serves the public site
+    volumes:
+      - mediaccess-data:/app/data
+      - mediaccess-logs:/app/logs
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+  # Optional HTTPS reverse proxy with automatic Let's Encrypt certificates.
+  # Point your domain's DNS at the server, set DOMAIN in .env and run: docker compose --profile https up -d
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to mediaccess:4000
+    volumes:
+      - caddy-data:/data
+    depends_on: [mediaccess]
+
+volumes:
+  mediaccess-data:
+  mediaccess-logs:
+  caddy-data:

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediAccess Hospital — Book a doctor in seconds</title>
+  <meta name="description" content="Book appointments with specialist doctors across departments. Live slot availability, instant confirmation.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span><span id="brandName">MediAccess</span></a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#departments">Departments</a>
+        <a class="hide-sm" href="#book">Book</a>
+        <a class="hide-sm" href="#features">Why us</a>
+        <span id="navAuth"><a class="btn btn-light btn-sm" href="/login">Sign in</a></span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <span class="pill"><span class="live-dot"></span> Live availability · updates in real time</span>
+        <h1>Your doctor, <em>one tap</em> away.</h1>
+        <p class="lead">Pick a department, choose a specialist and grab an open time slot. Confirmation and reminders reach you and your doctor instantly.</p>
+        <div class="row wrap" style="margin-top:26px">
+          <a class="btn btn-primary btn-lg" href="#book">Book an appointment</a>
+          <a class="btn btn-light btn-lg" href="/login?mode=register">Create free account</a>
+        </div>
+        <div class="hero-stats">
+          <div><b id="statDeps">–</b><span>Departments</span></div>
+          <div><b id="statDocs">–</b><span>Specialist doctors</span></div>
+          <div><b id="statSlots">–</b><span>Open slots right now</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="row between" style="margin-bottom:14px"><b>Next available</b><span class="pill"><span class="live-dot"></span>Live</span></div>
+        <div id="heroNext"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="departments">
+    <div class="section-head">
+      <div><div class="eyebrow">Step 1</div><h2>Choose a department</h2></div>
+      <p class="muted" style="max-width:420px;margin:0">Every department is staffed by verified specialists. Select one to see its doctors.</p>
+    </div>
+    <div class="dept-grid" id="deptGrid"><div class="spinner"></div></div>
+  </section>
+
+  <section class="section" id="book" style="padding-top:10px">
+    <div class="section-head">
+      <div><div class="eyebrow">Step 2 &amp; 3</div><h2 id="docTitle">All doctors</h2></div>
+      <div class="legend"><span><i style="background:var(--brand-50);border:1.5px solid var(--brand-200)"></i>Available</span><span><i style="background:#f1f5f9;border:1.5px solid var(--line)"></i>Booked</span></div>
+    </div>
+    <div class="doc-grid" id="docGrid"></div>
+    <div class="card card-pad booking-panel hidden" id="bookingPanel">
+      <div class="row between wrap">
+        <div class="row"><div class="avatar lg" id="bpAvatar"></div><div><h3 id="bpName"></h3><div class="muted small" id="bpMeta"></div></div></div>
+        <span class="pill" style="color:var(--brand-700);background:var(--brand-50)"><span class="live-dot"></span> Slots update live</span>
+      </div>
+      <div style="margin-top:20px" class="date-strip" id="dateStrip"></div>
+      <div class="slot-grid" id="slotGrid"></div>
+      <div class="row between wrap" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line-2)">
+        <div id="selSummary" class="muted">Select a time slot to continue.</div>
+        <button class="btn btn-primary btn-lg" id="bookBtn" disabled>Book appointment</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="padding-top:20px">
+    <div class="section-head"><div><div class="eyebrow">Built for everyone</div><h2>One platform, three experiences</h2></div></div>
+    <div class="features" id="features-grid"></div>
+  </section>
+
+  <footer class="footer">© <span id="year"></span> <span id="footName">MediAccess Hospital</span> · Secure booking with role-based access, audit logging &amp; encrypted sessions.</footer>
+  <div id="toasts"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

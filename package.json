@@ -1,0 +1,20 @@
+{
+  "name": "mediaccess",
+  "version": "1.0.0",
+  "description": "MediAccess - Hospital management & doctor appointment booking platform with RBAC, real-time updates, audit logging and free notifications.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning server/index.js",
+    "dev": "node --no-warnings=ExperimentalWarning --watch server/index.js",
+    "seed": "node --no-warnings=ExperimentalWarning server/seed.js",
+    "test": "node --no-warnings=ExperimentalWarning --test tests/api.test.js"
+  },
+  "optionalDependencies": {
+    "nodemailer": "^6.9.16"
+  },
+  "license": "MIT"
+}

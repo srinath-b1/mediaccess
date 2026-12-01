@@ -1,0 +1,29 @@
+# Render Blueprint for MediAccess.
+# FREE plan: no card needed. Limits: sleeps after 15 min idle (~1 min to wake) and the
+# filesystem is temporary, so the SQLite data resets on every sleep/redeploy (demo data reseeds).
+# For permanent data on Render: change plan to "starter" and uncomment the disk block.
+services:
+  - type: web
+    name: mediaccess
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: TZ
+        value: Asia/Kolkata
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: SEED_DEMO
+        value: "true"
+    # disk:
+    #   name: mediaccess-data
+    #   mountPath: /app/data
+    #   sizeGB: 1
